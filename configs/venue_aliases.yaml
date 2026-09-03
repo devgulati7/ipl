@@ -1,0 +1,98 @@
+# Venue name normalisation (spec 3). LHS (raw Cricsheet string) -> RHS (canonical).
+# Built in Phase 1 from all 60 raw spellings across 2008-2026.
+# Grounds only renamed (no rebuild) are merged; a full rebuild is kept separate
+# (see Motera below). Every raw venue not listed here passes through unchanged
+# and is logged.
+aliases:
+  # Kolkata
+  "Eden Gardens, Kolkata": "Eden Gardens"
+  # Mumbai
+  "Wankhede Stadium, Mumbai": "Wankhede Stadium"
+  "Brabourne Stadium, Mumbai": "Brabourne Stadium"
+  "Dr DY Patil Sports Academy, Mumbai": "Dr DY Patil Sports Academy"
+  # Bengaluru
+  "M Chinnaswamy Stadium, Bengaluru": "M Chinnaswamy Stadium"
+  "M.Chinnaswamy Stadium": "M Chinnaswamy Stadium"
+  # Delhi — Feroz Shah Kotla renamed Arun Jaitley in 2019, same ground
+  "Arun Jaitley Stadium, Delhi": "Arun Jaitley Stadium"
+  "Feroz Shah Kotla": "Arun Jaitley Stadium"
+  # Chennai
+  "MA Chidambaram Stadium, Chepauk": "MA Chidambaram Stadium"
+  "MA Chidambaram Stadium, Chepauk, Chennai": "MA Chidambaram Stadium"
+  # Hyderabad
+  "Rajiv Gandhi International Stadium, Uppal": "Rajiv Gandhi International Stadium"
+  "Rajiv Gandhi International Stadium, Uppal, Hyderabad": "Rajiv Gandhi International Stadium"
+  # Mohali — PCA Stadium / IS Bindra Stadium, same ground
+  "Punjab Cricket Association Stadium, Mohali": "Punjab Cricket Association IS Bindra Stadium"
+  "Punjab Cricket Association IS Bindra Stadium, Mohali": "Punjab Cricket Association IS Bindra Stadium"
+  "Punjab Cricket Association IS Bindra Stadium, Mohali, Chandigarh": "Punjab Cricket Association IS Bindra Stadium"
+  # Jaipur
+  "Sawai Mansingh Stadium, Jaipur": "Sawai Mansingh Stadium"
+  # Pune — Subrata Roy Sahara Stadium == MCA Stadium (earlier sponsor name)
+  "Maharashtra Cricket Association Stadium, Pune": "Maharashtra Cricket Association Stadium"
+  "Subrata Roy Sahara Stadium": "Maharashtra Cricket Association Stadium"
+  # Dharamsala
+  "Himachal Pradesh Cricket Association Stadium, Dharamsala": "Himachal Pradesh Cricket Association Stadium"
+  # Visakhapatnam
+  "Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium, Visakhapatnam": "Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium"
+  # New Chandigarh / Mullanpur
+  "Maharaja Yadavindra Singh International Cricket Stadium, New Chandigarh": "Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur"
+  # Lucknow
+  "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium, Lucknow": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium"
+  # Raipur
+  "Shaheed Veer Narayan Singh International Stadium, Raipur": "Shaheed Veer Narayan Singh International Stadium"
+  # Abu Dhabi — Sheikh Zayed Stadium renamed Zayed Cricket Stadium, same ground
+  "Zayed Cricket Stadium, Abu Dhabi": "Sheikh Zayed Stadium"
+
+# Single-spelling venues that are already canonical — listed so the ingest
+# "unmapped venue" check doesn't flag them. A raw venue string that is neither
+# an alias key, an alias value, in keep_separate, nor here IS logged as unmapped.
+known:
+  - "Eden Gardens"
+  - "Wankhede Stadium"
+  - "M Chinnaswamy Stadium"
+  - "Arun Jaitley Stadium"
+  - "MA Chidambaram Stadium"
+  - "Rajiv Gandhi International Stadium"
+  - "Punjab Cricket Association IS Bindra Stadium"
+  - "Sawai Mansingh Stadium"
+  - "Maharashtra Cricket Association Stadium"
+  - "Brabourne Stadium"
+  - "Dr DY Patil Sports Academy"
+  - "Himachal Pradesh Cricket Association Stadium"
+  - "Dr. Y.S. Rajasekhara Reddy ACA-VDCA Cricket Stadium"
+  - "Maharaja Yadavindra Singh International Cricket Stadium, Mullanpur"
+  - "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium"
+  - "Shaheed Veer Narayan Singh International Stadium"
+  - "Sheikh Zayed Stadium"
+  - "Dubai International Cricket Stadium"
+  - "Sharjah Cricket Stadium"
+  - "Barabati Stadium"
+  - "Barsapara Cricket Stadium, Guwahati"
+  - "Green Park"
+  - "Holkar Cricket Stadium"
+  - "JSCA International Stadium Complex"
+  - "Nehru Stadium"
+  - "Saurashtra Cricket Association Stadium"
+  - "Vidarbha Cricket Association Stadium, Jamtha"
+  - "Kingsmead"
+  - "New Wanderers Stadium"
+  - "Newlands"
+  - "SuperSport Park"
+  - "St George's Park"
+  - "Buffalo Park"
+  - "De Beers Diamond Oval"
+  - "OUTsurance Oval"
+
+# Kept SEPARATE on purpose: Sardar Patel Stadium, Motera was demolished (2015)
+# and rebuilt as Narendra Modi Stadium (2020) — different pitch and dimensions.
+keep_separate:
+  - "Sardar Patel Stadium, Motera"
+  - "Narendra Modi Stadium, Ahmedabad"
+
+# Venues flagged dew-affected for night 2nd innings (spec 8 idea #16). Populated
+# during the loop once venue-level 2nd-innings scoring lift is measured.
+dew_affected: []
+
+# Grounds outside India -> neutral venue (home advantage does not apply).
+# Detected at parse time from match city/country, not listed here.

@@ -1,0 +1,119 @@
+# =============================================================================
+# base.yaml — single source of truth for all hyperparameters and switches (R6)
+# Every run reads this file. Overrides are passed explicitly and logged.
+# =============================================================================
+
+seed: 20270412              # global RNG seed (R6 — determinism)
+
+paths:
+  raw:        data/raw
+  interim:    data/interim
+  processed:  data/processed
+  lockbox:    data/LOCKBOX
+  champion:   experiments/champion
+  runs:       experiments/runs
+  ledger:     experiments/LEDGER.md
+  predictions: experiments/predictions.jsonl
+
+data:
+  source: cricsheet                     # cricsheet | kaggle (cross-check only)
+  cricsheet_archive_url: https://cricsheet.org/downloads/ipl_json.zip
+  # 5-run and other rarities: folded into nearest class; documented in features.py
+  outcome_classes: [0, 1, 2, 3, 4, 6, wicket, wide, no_ball]
+  byes_leg_byes: separate               # modelled apart from bat runs (spec 1.A)
+
+# -----------------------------------------------------------------------------
+# Splits — chronological only (R3). Seasons are identified by year.
+# Filled in during Phase 1 once the true season range is known.
+# -----------------------------------------------------------------------------
+splits:
+  # Resolved in Phase 1 from the Cricsheet archive (19 seasons, 2008..2026).
+  train_start_season: 2008
+  # TRAIN 2008..2023 | VALIDATION 2024 | LOCKBOX {2025, 2026}
+  lockbox_n_seasons: 2
+  validation_offset: 2                  # seasons back from the last non-lockbox season
+  walk_forward_start_season: 2016       # >=8 seasons of history before first backtest
+
+# -----------------------------------------------------------------------------
+# Player ratings engine (spec 5)
+# -----------------------------------------------------------------------------
+ratings:
+  prior_strength: 100.0                 # ACCEPT Run 0006 (was 200)
+  recency_halflife_seasons: 3.0         # exponential decay per season
+  per_phase: true
+  per_venue: true                       # hierarchical: venue -> overall -> league
+  per_bowling_type: true
+  hierarchical_shrinkage_strength: 100.0
+  external_prior:
+    enabled: false
+    league_conversion:                  # external T20 -> IPL-equivalent factor (tunable)
+      SMAT: 0.90
+      BBL: 0.95
+      CPL: 0.92
+      SA20: 0.93
+      ILT20: 0.88
+
+# -----------------------------------------------------------------------------
+# Optional feature blocks — toggled by the improvement loop (spec 8 backlog).
+# Champion state is configs/base.yaml as promoted; candidates flip one flag.
+# -----------------------------------------------------------------------------
+features:
+  batter_settling: true      # idea #1  — ACCEPT Run 0004 (-0.0028 ball ll)
+  bowler_workload: true       # idea #4  -- ACCEPT Run 0005
+  partnership: false          # idea #13 — current partnership runs & balls
+  venue_par: false            # idea #6  — as-of venue runs-per-ball
+  rrr_nonlinear: false        # idea #3  — rrr^2, wickets-in-hand, interaction
+  home_effect: false          # batting side home/away — REJECT Run 0016 (per-ball null)
+
+# -----------------------------------------------------------------------------
+# Ball-outcome model (spec 5)
+# -----------------------------------------------------------------------------
+ball_model:
+  kind: logistic                        # logistic | gbm | nn
+  per_innings: pooled                   # pooled | separate  (test both — idea #9)
+  calibration: none                     # none | isotonic | platt
+  logistic:
+    C: 1.0
+    max_iter: 500
+  gbm:
+    n_estimators: 400
+    learning_rate: 0.05
+    num_leaves: 31
+    max_depth: -1
+
+# -----------------------------------------------------------------------------
+# Monte Carlo simulator (spec 6)
+# -----------------------------------------------------------------------------
+simulator:
+  n_sims: 10000                         # N >= 10000, configurable (spec 1.B)
+  bowler_policy: heuristic             # heuristic (round-robin) | empirical (learned #11)
+  super_over: true
+  impact_player: true
+  dls: flag_only                       # flag_only | implemented
+
+# -----------------------------------------------------------------------------
+# Evaluation harness (spec 7)
+# -----------------------------------------------------------------------------
+evaluate:
+  bootstrap_resamples: 1000            # >= 1000 over matches (spec 8.6)
+  bootstrap_ci: 0.95
+  primary_ball_metric: log_loss
+  primary_match_metric: log_loss
+  reliability_bins: 10
+  match_sim_n: 2000                    # sims per match in the harness (10000 for finals)
+
+# -----------------------------------------------------------------------------
+# Improvement loop (spec 8)
+# -----------------------------------------------------------------------------
+loop:
+  stop_after_consecutive_rejects: 15
+  stop_after_total_validation_evals: 200
+  reread_rules_every: 5
+
+# -----------------------------------------------------------------------------
+# Drift detection (spec 10)
+# -----------------------------------------------------------------------------
+drift:
+  rolling_window_matches: 20
+  calibration_error_threshold: 0.05
+  unknown_player_ball_threshold: 100    # < this many IPL balls => "unknown"

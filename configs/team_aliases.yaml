@@ -1,0 +1,36 @@
+# Franchise alias map (spec 3). Version-controlled — no inline string hacks.
+# LHS (historical / variant spelling) -> RHS (canonical current name)
+#
+# These are RENAMES of a continuing franchise:
+aliases:
+  Delhi Daredevils: Delhi Capitals
+  Kings XI Punjab: Punjab Kings
+  Royal Challengers Bangalore: Royal Challengers Bengaluru
+
+# The ten current franchises (canonical name -> short code):
+current:
+  Chennai Super Kings: CSK
+  Mumbai Indians: MI
+  Royal Challengers Bengaluru: RCB
+  Kolkata Knight Riders: KKR
+  Sunrisers Hyderabad: SRH
+  Delhi Capitals: DC
+  Punjab Kings: PBKS
+  Rajasthan Royals: RR
+  Gujarat Titans: GT
+  Lucknow Super Giants: LSG
+
+# Defunct, separate entities. Their PLAYER data is valid; their team records
+# are inherited by no one (spec 3).
+defunct:
+  - Deccan Chargers
+  - Pune Warriors
+  - Kochi Tuskers Kerala
+  - Gujarat Lions
+  - Rising Pune Supergiant
+  - Rising Pune Supergiants
+
+# Spelling variants among the defunct sides (normalise but keep them defunct):
+defunct_aliases:
+  Rising Pune Supergiants: Rising Pune Supergiant
+  Pune Warriors India: Pune Warriors

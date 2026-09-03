@@ -1,0 +1,38 @@
+{
+  "date": "2027-04-12",
+  "venue": "Bharat Ratna Shri Atal Bihari Vajpayee Ekana Cricket Stadium",
+  "team_a": "Lucknow Super Giants",
+  "team_b": "Punjab Kings",
+  "xi_a": [
+    "Q de Kock",
+    "KL Rahul",
+    "D Padikkal",
+    "MP Stoinis",
+    "N Pooran",
+    "A Badoni",
+    "KH Pandya",
+    "Ravi Bishnoi",
+    "Mohsin Khan",
+    "Naveen-ul-Haq",
+    "MP Yadav",
+    "M Siddharth"
+  ],
+  "xi_b": [
+    "Arshdeep Singh",
+    "S Dhawan",
+    "JM Bairstow",
+    "P Simran Singh",
+    "JM Sharma",
+    "LS Livingstone",
+    "SM Curran",
+    "Shashank Singh",
+    "Harpreet Brar",
+    "HV Patel",
+    "K Rabada",
+    "RD Chahar"
+  ],
+  "toss_winner": "Lucknow Super Giants",
+  "toss_decision": "bat",
+  "neutral_venue": false,
+  "live_state": null
+}

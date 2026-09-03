@@ -1,0 +1,5 @@
+# Player name normalisation (spec 3). Populated during Phase 1.
+# Cricsheet 'people' registry ids are the canonical key where available;
+# this file resolves display-name variants (initials vs full name, spellings).
+# LHS (variant) -> RHS (canonical)
+aliases: {}

@@ -1,0 +1,26 @@
+# Data — never commit raw or derived data
+data/raw/*
+data/interim/*
+data/processed/*
+data/LOCKBOX/*
+!data/**/.gitkeep
+
+# Experiment outputs
+experiments/runs/*
+experiments/champion/*
+!experiments/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
